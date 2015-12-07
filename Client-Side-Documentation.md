@@ -2,7 +2,7 @@
 The client side code is broken down into five components: the background page, the browser action, the content script, the secure text popup, and local storage
 
 ## Background Page
-COLIN ADD STUFF HERE!
+The background page is pulled from src/background/index.js and compiles to dist/background.js. This script handles the creation of websockets, and contains most of the library style functions for shared functionality between other portions of the extension. This includes the axolotl crypto and the api requests to the key server.
 
 ## Browser Action
 The browser action code controls the GrdMe popup that is accessed from the extension toolbar. Webpack pulls from src/browser_action/index.js and compiles it into dist/browser_action.js. The HTML file src/browser_action/index.html pulls in the script /dist/browser_action.js for both JavaScript and CSS. src/browser_action/popup.js contains the JavaScript code imported into the index.js. It has code that onload adds the HTML elements that allows the popup to have tabs.
