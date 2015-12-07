@@ -1,26 +1,27 @@
-## Registration
-Registration is handled when first using the extension. If the user is new to Grd.Me, the extension will generate both a long term key and device ID and share them with the server. If the user is adding Grd.Me to a new device, they will manually add the long term key and the extension will generate a device ID that it will share with the server. Devices will also generate and share prekeys with the server. (There are no usernames/passwords, the unique long term keys take place of this).
+# Client Side Documentation
+The client side code is broken down into five components: the background page, the browser action, the content script, the secure text popup, and local storage
 
-## Key Tags
-Users will post their GrdMe key tags on websites to exchange them with other users in order to exchange messages. The tags will be in the form: ((GrdMe!<base64(<4bits:version><4bits:type><256bits:id><256bits/32chars:petname>)>)). The extension will detect the tag and prompt the user to add the key to their contacts or not. If yes, the extension will contact the server to get device IDs associated with the key.
+## Background Page
+COLIN ADD STUFF HERE!
 
-## Group Management
-Users will send messages only to groups, not directly to other users (although a group can contain a single user). The extension popup will contain a tab for group management where the user can create groups by adding any contacts they have stored from key tags.
+## Browser Action
+The browser action code controls the GrdMe popup that is accessed from the extension toolbar. Webpack pulls from src/browser_action/index.js and compiles it into dist/browser_action.js. The HTML file src/browser_action/index.html pulls in the script /dist/browser_action.js for both JavaScript and CSS. src/browser_action/popup.js contains the JavaScript code imported into the index.js. It has code that onload adds the HTML elements that allows the popup to have tabs. It also includes the code ...
 
-## Messages
-Messages to a group, once encrypted, will be in the form "((GrdMe!"+base64(version)+base64(type)+base64(time_nonce)+base64(inner_key)+"))"
+## Content Script
+The content script controls the code that parses the webpage when the document finishes loading. It searches for the GrdMe tags and uses local storage to appropriately replaces each of them with one of the following:
++ Deciphered message
++ Unable to read message
++ Button for adding contact
++ Message identifying your own key tags
++ Message for invalid format
 
-## Sending Messages
-When a user wants to send a message, they will press Ctrl + E within the browser to open the Text Secure Popup to write their message. This popup will be isolated from the webpage so that the page cannot access the message before it is encrypted. After composing the message, the user will select which group to send it to, and press Ctrl + E to close the popup and copy the encrypted message to their clipboard. In the background, for each contact's device for each contact in the group, the extension will encrypt the message with the device prekey. The extension will then send all of these encrypted messages to the server, so that the server can send these messages to the correct devices so that the devices can decipher the group message.
+It is located in src/content_script/index.js
 
-## Receiving Messages
-When a user is sent a message, the server will send them the group key, encrypted by their device key, to get the key to decipher the group message. This will then be stored in the local message database. When the user then encounters a message tag on a webpage, the extension will then check the local database to see if it can decipher it. If it can, the message will appear in plaintext on the webpage with a GrdMe icon, otherwise it will say unable to decipher message.
-
-## Extension Popup
-The extension popup is used for group management and settings. You can use it to create groups and add and delete members.
+## Secure Text Popup
+The secure text popup is the popup triggered by Ctrl + E (or Cmd + E on Mac) used for encrypting messages. The code is located in src/browser_action/secureTextPopup.(js|css|html). When the user clicks the button to encrypt + send the message, the function called will create the message tag and copy it to the users keyboard. It will also store the message in local storage and for each user in the selected group, send the message to each user encrypted with their key.
 
 ## Local Storage
-The extension will use local storage to hold state information as well as contacts, groups, and messages. Utilizing chrome.storage.local, we use the following schema:
+The extension will use local storage to hold state information as well as contacts, groups, and messages. Utilizing chrome.storage.local, we use the following schema in the StorageManager prototype (currently located in src/browser_action/popup.js and src/content_script/index.js):
 
 contacts
 
@@ -54,7 +55,3 @@ messages
         group: string (key in groups)
         timestamp: int
     }
-
-
-## Background Scripts
-The background scripts will be used in two ways: reading the DOM of the webpages for GrdMe tags and deciphering their messages; and receiving messages from the server.
