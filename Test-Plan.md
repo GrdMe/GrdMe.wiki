@@ -1,0 +1,2 @@
+For testing this extension we would like to integrate travis-ci with jasmin test cases, in a manner similar to on the server repo. Currently due to the unfinished state of this repo, testing has yet to be implemented, and effort was focused on functionality.  
+This testing will be based on a combination of functionality and unit tests, that target both user interactions and line coverage.
