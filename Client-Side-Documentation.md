@@ -5,7 +5,7 @@ The client side code is broken down into five components: the background page, t
 COLIN ADD STUFF HERE!
 
 ## Browser Action
-The browser action code controls the GrdMe popup that is accessed from the extension toolbar. Webpack pulls from src/browser_action/index.js and compiles it into dist/browser_action.js. The HTML file src/browser_action/index.html pulls in the script /dist/browser_action.js for both JavaScript and CSS. src/browser_action/popup.js contains the JavaScript code imported into the index.js. It has code that onload adds the HTML elements that allows the popup to have tabs. It also includes the code ...
+The browser action code controls the GrdMe popup that is accessed from the extension toolbar. Webpack pulls from src/browser_action/index.js and compiles it into dist/browser_action.js. The HTML file src/browser_action/index.html pulls in the script /dist/browser_action.js for both JavaScript and CSS. src/browser_action/popup.js contains the JavaScript code imported into the index.js. It has code that onload adds the HTML elements that allows the popup to have tabs.
 
 ## Content Script
 The content script controls the code that parses the webpage when the document finishes loading. It searches for the GrdMe tags and uses local storage to appropriately replaces each of them with one of the following:
