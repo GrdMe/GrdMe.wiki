@@ -14,3 +14,4 @@ In order to message people they must be in a group. Groups can have one or more 
 Once you have a text field where you would like to send a secure message, and a group to send it to, type Ctrl+E, or if you are on a Mac Command+E. You will be presented with a secure text box, note that you should not type your secure messages into sites like Facebook, Gmail, QQ, etc. and instead only in the secure text box. Enter your message and select the recipient group. Press <button name>, then paste the short id for your message into a text field on your favorite site: Facebook, Gmail, QQ, etc.
 
 ## Receiving encrypted messages
+Messages will be received automatically and when you browse to a page that contains a short id, the message will be automatically inserted.
